@@ -30,6 +30,15 @@ is the reasoning behind them.
   becomes public by the agent's action. Repos are created private by the human; a human
   flips visibility after reading every line.
 
+- **Change a code-managed system out of band.** If OpenTofu, Talos config, or Flux owns
+  it, the fix goes into the repo. A hand patch creates drift and breaks the
+  rebuild-from-code test, even when it "works".
+- **Push a CI check it hasn't run locally.** Every CI step passes locally, at the same
+  versions, before the first push.
+- **Buffer large files in memory.** Anything over 1 GiB is streamed. The agent's own
+  container has limits too.
+- **Go past its stop conditions.** Orders that touch a hypervisor set a resource pool,
+  a VMID range, and a free-RAM floor; hitting any of them is a stop, not a judgment call.
 - **Print a secret, ever.** Mask format: first 4 chars then `…`. Keys are read
   programmatically into place (env files mode 600) without ever appearing in output,
   commits, or this documentation.

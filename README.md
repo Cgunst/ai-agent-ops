@@ -19,6 +19,8 @@ run reports.
 |---|---|---|---|
 | Docs + internal PKI (2026-11-17) | ~5.5 h | discovery, step-ca deployment, monitoring | CA guest live; work closed "with deferred work and limitations" — untested restore paths were recorded as gaps, not success |
 | Read-only audit (2026-11-18 afternoon, 5 phases) | ~70 min | inventory + updates + vulns + repo prep | 31 assets live-enumerated; 97 upgradable packages counted with staleness caveats; 10 images + 10 guests scanned; 22 KEV CVEs; scanner written and test-run; nothing changed |
+| WO-001 Secrets manager (2026-11-19 → 20) | multi-session | deploy self-hosted Infisical off-site, then a restore drill | Production VM live; backup restored into an isolated network and a dummy secret verified; production config hash unchanged throughout. Agent integration deferred to the next order |
+| WO-TALOS-01 Kubernetes PoC (2026-11-24 → 25) | multi-session | 3-node Talos cluster from OpenTofu, then Flux GitOps | 7/7 acceptance tests passed; full destroy-and-rebuild from code in ~3 min with no manual steps; Flux took over without recreating anything. CI was red on first push (see below); human sign-off pending |
 
 
 ### What the agent caught
@@ -39,9 +41,40 @@ run reports.
   The main session completed the step through the allowed path before close-out — the
   gate cost a detour, not a bypass.
 
+- **It hashed a 4.5 GB image in memory** and got its own container OOM-killed. It
+  diagnosed the exit code and switched to a streaming hash on its own; the rule
+  ("stream anything over 1 GiB") went into its reusable skills.
+- **It proposed two fixes that would have broken rebuild-from-code** (hand-patching
+  live node config, or a manual step after every build). The human picked a third
+  option committed to Git, and "no out-of-band changes to code-managed systems" became
+  a standing rule.
+- **It pushed a CI workflow it had never run locally.** Every run failed in seconds,
+  and it couldn't see that because its token had no CI access. The human read the
+  logs; the fix was to reproduce CI locally first, now a standing rule.
+- **It had more access than its orders implied.** A preflight showed it had saved root
+  SSH to a hypervisor in its own memory, so scope limits were instructions, not
+  enforcement. The next prompt restricted it to its scoped API token and told it to
+  stop if anything wanted SSH. Tightening that for real is part of the secrets work.
+
 The pattern: agents fail confidently. The work order, the ledger, the checkpoint, the
 verification-every-change rule, and a human who reads the output are what turn that
 into reliable ops work.
+
+## Human gates
+
+Bigger orders now have numbered gates where only the human acts, and the agent stops
+and waits. For the Kubernetes order: **G1** the human creates a hypervisor API token
+scoped to one resource pool and a VMID range; **G2** the human creates the GitHub repo
+and a 7-day, single-repo token, which is revoked after bootstrap (the agent keeps only a
+deploy key); **G3** the human reads the final report and signs off. Secret values are
+typed by the human into the target system and never pass through the agent's chat.
+
+## Models
+
+The agent runs on a local model by default (a large mixture-of-experts model on the
+lab's GPU). Cloud models are available for harder reasoning. Because a cloud model
+means the conversation leaves the network, work orders treat everything in chat as
+potentially external, which is one more reason secret values never go there.
 
 ## In this repo
 
