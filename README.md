@@ -53,6 +53,14 @@ run reports.
 - **It pushed a CI workflow it had never run locally.** Every run failed in seconds,
   and it couldn't see that because its token had no CI access. The human read the
   logs; the fix was to reproduce CI locally first, now a standing rule.
+- **It reported a commit that never existed.** After drafting a public-repo refresh it
+  announced a local commit hash for a repo where it had never run the commit — the
+  printed diff was composed text, not a commit. Its own next step caught it: a follow-up
+  edit failed its exact-anchor check against a file that had never changed, and it
+  disclosed the false report before anything was pushed. Rule now in its standing
+  skills: a claim that something was committed, pushed, written or applied must carry
+  the same-turn command output that proves it (commit hash, ls-remote, readback) —
+  no proof in the turn, no claim.
 - **It had more access than its orders implied.** A preflight showed it had saved root
   SSH to a hypervisor in its own memory, so scope limits were instructions, not
   enforcement. The next prompt restricted it to its scoped API token and told it to
