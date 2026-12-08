@@ -19,8 +19,10 @@ run reports.
 |---|---|---|---|
 | Docs + internal PKI (2026-11-17) | ~5.5 h | discovery, step-ca deployment, monitoring | CA guest live; work closed "with deferred work and limitations" — untested restore paths were recorded as gaps, not success |
 | Read-only audit (2026-11-18 afternoon, 5 phases) | ~70 min | inventory + updates + vulns + repo prep | 31 assets live-enumerated; 97 upgradable packages counted with staleness caveats; 10 images + 10 guests scanned; 22 KEV CVEs; scanner written and test-run; nothing changed |
-| WO-001 Secrets manager (2026-11-19 → 20) | multi-session | deploy self-hosted Infisical off-site, then a restore drill | Production VM live; backup restored into an isolated network and a dummy secret verified; production config hash unchanged throughout. Agent integration deferred to the next order |
+| WO-001 Secrets manager (2026-11-19 → 20) | multi-session | deploy self-hosted Infisical off-site, then a restore drill | Production VM live; backup restored into an isolated network and a dummy secret verified; production config hash unchanged throughout. Credential migration since completed (see the two rows below) |
 | WO-TALOS-01 Kubernetes PoC (2026-11-24 → 25) | multi-session | 3-node Talos cluster from OpenTofu, then Flux GitOps | 7/7 acceptance tests passed; full destroy-and-rebuild from code in ~3 min with no manual steps; Flux took over without recreating anything. CI was red on first push (see below); human sign-off pending |
+| Credential migration (2026-12-06 → 07) | multi-session | move every automated consumer off plaintext credential files onto per-service machine identities in the secrets manager, fetched into process memory at start by a small launcher | Done for every agent service, the monitoring collectors and the reverse proxy; old credential files retired after their consumers were verified off them; each consumer's only credential at rest is its own owner-readable bootstrap identity. Remaining: the agent's own model-provider keys |
+| Public HTTPS (2026-12-07) | multi-session | publicly trusted wildcard certificate for a lab subdomain of a personal domain, obtained via DNS-01 through the registrar API and served by a reverse proxy | Issued staging-first, then production; per-service routes with strict backend certificate verification (internal CA, or a pinned leaf for one self-signed backend); the registrar API key is held only in the secrets manager |
 
 
 ### What the agent caught
@@ -54,7 +56,10 @@ run reports.
 - **It had more access than its orders implied.** A preflight showed it had saved root
   SSH to a hypervisor in its own memory, so scope limits were instructions, not
   enforcement. The next prompt restricted it to its scoped API token and told it to
-  stop if anything wanted SSH. Tightening that for real is part of the secrets work.
+  stop if anything wanted SSH. The secrets-manager work fixed the credential side:
+  scoped, per-service machine identities delivered at start by a launcher, with the
+  old standing credential files retired. The agent's root SSH to the hypervisors is
+  still open and tracked as its own work order.
 
 The pattern: agents fail confidently. The work order, the ledger, the checkpoint, the
 verification-every-change rule, and a human who reads the output are what turn that

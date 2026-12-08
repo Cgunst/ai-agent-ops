@@ -24,8 +24,10 @@ is the reasoning behind them.
   `full-upgrade`/`dist-upgrade` never in an automated pass; anything whose simulation
   says "will remove N packages" goes to the human with the simulation attached.
 - **Touch credentials, firewall rules, or keys.** Rotate-when-compromised is a human
-  incident process; while-read-only-access-doesn't-exist-yet is a documented debt, not
-  an invitation to improvise.
+  incident process. Where read-only scope exists it is enforced with scoped,
+  auditor-role tokens and per-service machine identities delivered at start by a
+  launcher; anything still outside that pattern goes to the human with the exact
+  command, never improvised.
 - **Push to remotes or publish anything.** The GitHub work order's own rule: nothing
   becomes public by the agent's action. Repos are created private by the human; a human
   flips visibility after reading every line.
@@ -39,8 +41,9 @@ is the reasoning behind them.
   container has limits too.
 - **Go past its stop conditions.** Orders that touch a hypervisor set a resource pool,
   a VMID range, and a free-RAM floor; hitting any of them is a stop, not a judgment call.
-- **Print a secret, ever.** Mask format: first 4 chars then `…`. Keys are read
-  programmatically into place (env files mode 600) without ever appearing in output,
+- **Print a secret, ever.** Mask format: first 4 chars then `…`. Keys are fetched
+  at start into process memory by a small per-consumer launcher (only an
+  owner-readable bootstrap identity sits on disk) and never appear in output,
   commits, or this documentation.
 
 
