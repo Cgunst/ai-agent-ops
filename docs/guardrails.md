@@ -1,51 +1,22 @@
 # Guardrails: what the agent may and may not do
 
-Every rule here exists because of a specific failure mode we hit or designed around.
-"May" and "may not" are written into the ground-rules section of every work order; this
-is the reasoning behind them.
+A work order defines what is permitted for that run. The [autonomy tiers](autonomy-tiers.md) explain who owns each decision.
 
-## The agent may
+## Within the order
 
-- **Read anything in scope, through read-only interfaces.** API GETs, `pct config`,
-  `ss`, package queries, agent output. Discovery is free; that's where most of the
-  agent's value was (a 70-minute read-only order produced the first complete,
-  discrepancy-flagged inventory of 31 assets).
-- **Write where the order says, and only there.** One phase, one blast radius.
+- Read only the fields and systems in scope, through the approved interfaces. A read-only method is not permission to fetch an entire configuration or backup.
+- Write only where the order authorizes a change. Record the before-state, what changed, and the readback that proves it. Use only an explicitly approved recovery procedure if it fails.
+- Mark a blocked phase in the status file. Continue independent work already in scope, but never use a different identity or access route to get around a denial.
+- Resume from the checkpoint and verify actual artifacts if a session or subagent stops. Proposed output and a clean exit code aren't substitutes for readback.
 
-- **Stop and record.** "Needs Cody" with the exact command is a successful outcome,
-  not a failure. A logged blocker beats an unauthorized workaround every time.
-- **Finish another subagent's phase** if that subagent dies — from the checkpoint file
-  and verification, not from trusting the dead agent's intentions.
+## Owned by the human
 
-## The agent may not
+- Creating or widening privilege, changing trust or integrity checks, destructive work, and credential enrollment or rotation are ask-first. A prepared command is not authorization to run it.
+- Public publication requires its own explicit approval for the reviewed change and destination. Only the owner changes repository visibility. Approved private Git work still requires a visibility check, exact-path review and an outgoing-range scan.
+- Release upgrades and changes that remove packages are not part of unattended patching. Review their impact before proceeding.
 
+## Technical boundaries
 
-- **Do release upgrades or removal-class changes at all.** `upgrade` yes,
-  `full-upgrade`/`dist-upgrade` never in an automated pass; anything whose simulation
-  says "will remove N packages" goes to the human with the simulation attached.
-- **Touch credentials, firewall rules, or keys.** Rotate-when-compromised is a human
-  incident process. Where read-only scope exists it is enforced with scoped,
-  auditor-role tokens and per-service machine identities delivered at start by a
-  launcher; anything still outside that pattern goes to the human with the exact
-  command, never improvised.
-- **Push to remotes or publish anything.** The GitHub work order's own rule: nothing
-  becomes public by the agent's action. Repos are created private by the human; a human
-  flips visibility after reading every line.
-
-- **Change a code-managed system out of band.** If OpenTofu, Talos config, or Flux owns
-  it, the fix goes into the repo. A hand patch creates drift and breaks the
-  rebuild-from-code test, even when it "works".
-- **Push a CI check it hasn't run locally.** Every CI step passes locally, at the same
-  versions, before the first push.
-- **Buffer large files in memory.** Anything over 1 GiB is streamed. The agent's own
-  container has limits too.
-- **Go past its stop conditions.** Orders that touch a hypervisor set a resource pool,
-  a VMID range, and a free-RAM floor; hitting any of them is a stop, not a judgment call.
-- **Print a secret, ever.** Mask format: first 4 chars then `…`. Keys are fetched
-  at start into process memory by a small per-consumer launcher (only an
-  owner-readable bootstrap identity sits on disk) and never appear in output,
-  commits, or this documentation.
-
-
-
-
+- Keep secret values out of agent prompts, transcripts, output and commits. Scoped launchers and root-owned wrappers fetch what a consumer needs at run time; do not print even part of a credential in a report.
+- Make changes to code-managed systems in their source, not as live patches that disappear on the next rebuild. Run the CI checks locally before publication.
+- Stream large artifacts instead of buffering them in the agent's memory. Treat resource and scope limits as stop conditions, not suggestions.

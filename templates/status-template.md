@@ -1,25 +1,26 @@
 # STATUS — <order id>
 
-Executor: <agent> on <host>
+Executor: <agent and approved runtime>
+
 Started: <date time TZ> · Last update: <date time TZ>
 
 ## Phase status
 
-- [x] Phase 1: <name> — DONE <time>
-  - <one line of key numbers / findings>
-  - outputs: `<files>` · commits: `<hashes>`
-- [x] Phase 2: <name> — PARTIAL <time>
-  - <what was done, what wasn't, and why>
-- [ ] Phase 3: <name> — not started
-  - **resume here**: first thing to run is `<exact command>`
+| Phase | State | Evidence / next permitted action |
+| --- | --- | --- |
+| 1. <name> | Done | <what was verified, when, evidence location> |
+| 2. <name> | Partial | <what was done, what wasn't, and why> |
+| 3. <name> | Blocked | <stop reason and specific owner decision needed> |
+| 4. <name> | Not started | <first permitted action once prerequisites pass> |
 
-## Needs Cody
+## Amendment log
 
-| # | Blocker / decision needed | Exact command or choice |
-|---|---|---|
-| 1 | | |
+| Time (TZ) | Decision owner | Change or correction | Impact on gates or evidence |
+| --- | --- | --- | --- |
+| <time> | <owner> | <new decision or correction to a prior entry> | <what is now allowed, held, or needs re-verification> |
 
-## Blockers / log
+## Needs owner
 
-- <time>: <anything weird, dead subagents, retried steps — things a resuming session
-  must know>
+| # | Blocker | Exact action or choice |
+| --- | --- | --- |
+| 1 | <reason> | <what is needed to resume> |
