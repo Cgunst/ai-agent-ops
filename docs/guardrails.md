@@ -5,7 +5,7 @@ A work order defines what is permitted for that run. The [autonomy tiers](autono
 ## Within the order
 
 - Read only the fields and systems in scope, through the approved interfaces. A read-only method is not permission to fetch an entire configuration or backup.
-- Write only where the order authorizes a change. Record the before-state, what changed, and the readback that proves it. Use only an explicitly approved recovery procedure if it fails.
+- Write only where the order authorizes a change. Record the before-state, what changed, and the readback that proves it.
 - Mark a blocked phase in the status file. Continue independent work already in scope, but never use a different identity or access route to get around a denial.
 - Resume from the checkpoint and verify actual artifacts if a session or subagent stops. Proposed output and a clean exit code aren't substitutes for readback.
 
@@ -18,5 +18,5 @@ A work order defines what is permitted for that run. The [autonomy tiers](autono
 ## Technical boundaries
 
 - Keep secret values out of agent prompts, transcripts, output and commits. Scoped launchers and root-owned wrappers fetch what a consumer needs at run time; do not print even part of a credential in a report.
-- Make changes to code-managed systems in their source, not as live patches that disappear on the next rebuild. Run the CI checks locally before publication.
+- Make changes to code-managed systems in their source, not as live patches that disappear on the next rebuild. Run the continuous integration (CI) checks locally before publication.
 - Stream large artifacts instead of buffering them in the agent's memory. Treat resource and scope limits as stop conditions, not suggestions.
