@@ -2,7 +2,7 @@
 
 **Owner:** <human>
 **Executor:** <agent and approved runtime>
-**Mode:** <autonomous / autonomous with rollback / ask-first by phase>
+**Mode:** <autonomous / pre-authorized change / ask-first by phase>
 **Scope:** <systems, interfaces, allowed writes, exclusions>
 **Run folder:** <private evidence location outside publishable repos>
 
@@ -19,7 +19,6 @@
 - **Allowed actions:** <read-only or the exact change; state who performs it>
 - **Before state and limits:** <baseline, dependencies, stop conditions>
 - **Acceptance checks:** <command or observation, expected result, evidence location>
-- **Recovery:** <pre-authorized rollback and its verification, or hold for the owner>
 - **Gate:** <who decides whether the next phase may start>
 
 ## Close-out
