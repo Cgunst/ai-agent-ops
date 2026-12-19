@@ -2,6 +2,10 @@
 
 I use an AI agent for infrastructure discovery, routine checks and change preparation. I own the scope, the approval gates and the decision to proceed when a change affects access or recovery. These notes show what we tested and what stayed held.
 
+## Try a handoff
+
+Pick a change and write its stop conditions in the [work order](templates/work-order-template.md). Mark one phase blocked in the [status template](templates/status-template.md). Hand both records to a reviewer. Can they tell what happened, what evidence is missing and which action is allowed next? Compare their answer with the [handoff method](docs/work-order-method.md).
+
 ## Case studies and operating rules
 
 - [Least-privilege credential brokering for an AI agent](docs/credential-brokering.md): per-consumer vault access, a narrow root-owned entry point, and negative tests that check both the wrapper and the API role.
