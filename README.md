@@ -10,6 +10,7 @@ Pick a change and write its stop conditions in the [work order](templates/work-o
 
 ## Case studies and operating rules
 
+- [Running an AI agent through unattended work orders](docs/unattended-work-orders.md): how I separated completed work from decisions that needed another observation. Includes a sample order.
 - [Least-privilege credential brokering for an AI agent](docs/credential-brokering.md): per-consumer vault access, a narrow root-owned entry point, and negative tests that check both the wrapper and the receiving service.
 - [Guardrails](docs/guardrails.md): when to stop, what to record and who can approve a change.
 - [Comparing health collectors](docs/retiring-root-ssh.md): all 25 shared check statuses matched. Scheduled validation remains unverified in the record.
