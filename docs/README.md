@@ -4,6 +4,7 @@ Start with the decision you need to make. These are case studies and reusable fo
 
 | Question | Read | Evidence to look for |
 | --- | --- | --- |
+| What can proceed while the owner is away? | [Unattended work orders](unattended-work-orders.md) | Decision log, acceptance tests and a sample order |
 | Who can authorize this phase? | [Autonomy tiers](autonomy-tiers.md) and [guardrails](guardrails.md) | Named owner, scope and stop conditions |
 | Can another operator resume the work? | [Work-order method](work-order-method.md) | Last verified result and next permitted action |
 | Is the proposed design safe to approve? | [Credential brokering](credential-brokering.md) and [independent review](privilege-boundary-review.md) | Rejected inputs and a match between reviewed and installed builds |
