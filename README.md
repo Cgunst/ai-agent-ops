@@ -10,11 +10,12 @@ Pick a change and write its stop conditions in the [work order](templates/work-o
 
 ## Case studies and operating rules
 
+- [Limiting the agent’s GitHub access](docs/limiting-github-access.md): why GitHub let the agent open a pull request but refused its merge attempt.
 - [Running an AI agent through unattended work orders](docs/unattended-work-orders.md): how I separated completed work from decisions that needed another observation. Includes a sample order.
 - [Least-privilege credential brokering for an AI agent](docs/credential-brokering.md): per-consumer vault access, a narrow root-owned entry point, and negative tests that check both the wrapper and the receiving service.
 - [Guardrails](docs/guardrails.md): when to stop, what to record and who can approve a change.
-- [Comparing health collectors](docs/retiring-root-ssh.md): all 25 shared check statuses matched. Scheduled validation remains unverified in the record.
-- [Autonomy tiers](docs/autonomy-tiers.md): what the agent can do on its own, what needs advance authorization, and what goes to a human every time.
+- [Comparing health collectors](docs/retiring-root-ssh.md): why 25 matching results weren’t enough to replace the original collector.
+- [Autonomy tiers](docs/autonomy-tiers.md): which changes can proceed, which need my approval and which are off limits.
 - [Work orders that survive a handoff](docs/work-order-method.md): status checkpoints, amendments, changelog twins, and separate commit and push gates.
 
 ## Earlier lessons
