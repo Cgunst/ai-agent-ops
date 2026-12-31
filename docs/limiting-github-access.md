@@ -19,6 +19,6 @@ GitHub refused the merge with **403 Forbidden** because the token lacked write a
 
 That refusal tested one action with one token. It didn’t test other ways to write to the repository.
 
-## What I couldn’t verify
+## Plan key replacement and cancellation together
 
-The agent found no copy of the old login in the locations it could check. I haven’t verified whether older backups contain copies or whether GitHub revoked the old authorization. Signing out locally doesn’t settle either question.
+Signing out on one computer doesn’t by itself cancel a login at GitHub. Before I revoke access, I check which deploy keys depend on that login and test their replacements.
